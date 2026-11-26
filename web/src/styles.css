@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Next Best Action: cool paper neutrals, one ochre accent for the interface.
+   Teams use the validated series colours, always next to their name. */
+:root {
+  color-scheme: light;
+  --page: #f4f4f1; --panel: #ffffff; --sunk: #efefeb; --shell: rgba(20, 18, 10, 0.03);
+  --hair: rgba(20, 18, 10, 0.08); --hair-strong: rgba(20, 18, 10, 0.14);
+  --ink: #15140f; --ink-2: #4f4d46; --ink-3: #8c897f;
+  --accent: #9a6400; --accent-soft: rgba(154, 100, 0, 0.09); --on-accent: #ffffff;
+  --sales: #2a78d6; --cs: #1baf7a; --marketing: #eb6834;
+  --good: #1f7a4a; --bad: #b4382f; --warn: #a3650a;
+  --shadow: 0 1px 1px rgba(20, 18, 10, 0.03), 0 10px 28px -16px rgba(20, 18, 10, 0.16);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0e0e0c; --panel: #171714; --sunk: #1e1e1a; --shell: rgba(255, 255, 255, 0.03);
+    --hair: rgba(255, 255, 255, 0.08); --hair-strong: rgba(255, 255, 255, 0.14);
+    --ink: #f1f0ea; --ink-2: #bdbab0; --ink-3: #85827a;
+    --accent: #e3ad4a; --accent-soft: rgba(227, 173, 74, 0.12); --on-accent: #1a1405;
+    --sales: #3987e5; --cs: #199e70; --marketing: #d95926;
+    --good: #4cc27a; --bad: #f07067; --warn: #e0a640;
+    --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 40px -24px rgba(0, 0, 0, 0.8);
+  }
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e0e0c; --panel: #171714; --sunk: #1e1e1a; --shell: rgba(255, 255, 255, 0.03);
+  --hair: rgba(255, 255, 255, 0.08); --hair-strong: rgba(255, 255, 255, 0.14);
+  --ink: #f1f0ea; --ink-2: #bdbab0; --ink-3: #85827a;
+  --accent: #e3ad4a; --accent-soft: rgba(227, 173, 74, 0.12); --on-accent: #1a1405;
+  --sales: #3987e5; --cs: #199e70; --marketing: #d95926;
+  --good: #4cc27a; --bad: #f07067; --warn: #e0a640;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 40px -24px rgba(0, 0, 0, 0.8);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--page); --color-panel: var(--panel); --color-sunk: var(--sunk);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent); --color-accent-soft: var(--accent-soft); --color-on-accent: var(--on-accent);
+  --color-good: var(--good); --color-bad: var(--bad); --color-warn: var(--warn);
+  --color-sales: var(--sales); --color-cs: var(--cs); --color-marketing: var(--marketing);
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+
+@layer base {
+  html, body { background: var(--page); }
+  body { @apply text-ink font-sans antialiased; font-size: 14px; line-height: 1.5; letter-spacing: -0.003em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--accent-soft); }
+}
+
+@layer components {
+  .panel { background: var(--panel); box-shadow: 0 0 0 1px var(--hair), var(--shadow); @apply rounded-2xl; }
+  .hair-b { box-shadow: inset 0 -1px 0 var(--hair); }
+  .hair-t { box-shadow: inset 0 1px 0 var(--hair); }
+  .label { @apply text-[12px] text-ink-3; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] text-ink-2 whitespace-nowrap; background: var(--shell); box-shadow: 0 0 0 1px var(--hair); }
+  .seg { @apply inline-flex rounded-full p-0.5; background: var(--sunk); }
+  .seg > button { @apply rounded-full px-3 py-1 text-[12.5px] text-ink-3; transition: all 250ms var(--ease); }
+  .seg > button[aria-pressed="true"] { @apply text-ink; background: var(--panel); box-shadow: 0 0 0 1px var(--hair), 0 1px 2px rgba(0,0,0,.06); }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap; transition: transform 160ms var(--ease), background-color 200ms var(--ease), opacity 200ms; }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .45; pointer-events: none; }
+  .btn-primary { background: var(--ink); color: var(--page); }
+  .btn-accent { background: var(--accent); color: var(--on-accent); }
+  .btn-ghost { @apply text-ink-2; background: var(--panel); box-shadow: 0 0 0 1px var(--hair-strong); }
+  .btn-ghost:hover { background: var(--shell); }
+  .track { @apply h-1.5 rounded-full overflow-hidden; background: var(--sunk); }
+  .field { @apply w-full rounded-xl bg-panel px-3 py-2 text-[13px] text-ink outline-none; box-shadow: 0 0 0 1px var(--hair-strong); }
+  .field:focus { box-shadow: 0 0 0 2px var(--accent); }
+  .code { @apply rounded-xl p-3 text-[12px] leading-relaxed; background: var(--sunk); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .t-Sales { --t: var(--sales); } .t-CS { --t: var(--cs); } .t-Marketing { --t: var(--marketing); }
+  .tdot { @apply inline-block size-2 rounded-full shrink-0; background: var(--t); }
+  .fade { animation: fade 420ms var(--ease) both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
